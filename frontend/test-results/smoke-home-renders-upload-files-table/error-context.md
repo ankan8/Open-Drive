@@ -1,0 +1,927 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Open-Drive" [level=3] [ref=e4]
+    - navigation [ref=e5]:
+      - link "Home" [ref=e6] [cursor=pointer]:
+        - /url: /
+      - link "Folders" [ref=e7] [cursor=pointer]:
+        - /url: /folders
+      - link "Admin" [ref=e8] [cursor=pointer]:
+        - /url: /admin
+    - generic [ref=e9]:
+      - generic [ref=e10]: "User:"
+      - combobox [ref=e11]:
+        - option "user1" [selected]
+        - option "user2"
+        - option "someone_else"
+        - option "admin"
+      - button "＋" [ref=e12] [cursor=pointer]
+      - button "🗑" [ref=e13] [cursor=pointer]
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17] [cursor=pointer]:
+          - button "Choose File" [ref=e18]
+          - paragraph [ref=e19] [cursor=pointer]: Drag & drop files here, or click to choose
+        - group [ref=e20]
+      - generic [ref=e22]:
+        - generic [ref=e23]: Storage
+        - generic [ref=e24]: "Used (deduped): 2172307 bytes"
+        - generic [ref=e25]: "Original: 2634108 bytes"
+        - generic [ref=e26]: "Savings: 461801 bytes (1753.16%)"
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e29]:
+            - generic [ref=e30]: Filename
+            - textbox "Filename" [ref=e31]
+          - generic [ref=e32]:
+            - generic [ref=e33]: MIME
+            - textbox "MIME" [ref=e34]
+          - generic [ref=e35]:
+            - generic [ref=e36]: Size min (bytes)
+            - textbox "Size min (bytes)" [ref=e37]
+          - generic [ref=e38]:
+            - generic [ref=e39]: Size max (bytes)
+            - textbox "Size max (bytes)" [ref=e40]
+          - generic [ref=e41]:
+            - generic [ref=e42]: Date from
+            - textbox "Date from" [ref=e43]
+          - generic [ref=e44]:
+            - generic [ref=e45]: Date to
+            - textbox "Date to" [ref=e46]
+          - generic [ref=e47]:
+            - generic [ref=e48]: Tags (comma-separated)
+            - textbox "Tags (comma-separated)" [ref=e49]
+          - generic [ref=e50]:
+            - generic [ref=e51]: Uploader’s name (fuzzy)
+            - textbox "Uploader’s name (fuzzy)" [ref=e52]
+        - generic [ref=e53]:
+          - button "Apply" [ref=e54] [cursor=pointer]
+          - button "Clear" [ref=e55] [cursor=pointer]
+        - table [ref=e57]:
+          - rowgroup [ref=e58]:
+            - row "ID Filename Owner Size Downloads Created Tags Actions" [ref=e59]:
+              - cell "ID" [ref=e60]
+              - cell "Filename" [ref=e61]
+              - cell "Owner" [ref=e62]
+              - cell "Size" [ref=e63]
+              - cell "Downloads" [ref=e64]
+              - cell "Created" [ref=e65]
+              - cell "Tags" [ref=e66]
+              - cell "Actions" [ref=e67]
+          - rowgroup [ref=e68]:
+            - row "file_1758462068046691815 BalkanID Capstone Internship Task.pdf user1 128 KB 0 9/21/2025, 7:11:08 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e69]:
+              - cell "file_1758462068046691815" [ref=e70]
+              - cell "BalkanID Capstone Internship Task.pdf" [ref=e71]
+              - cell "user1" [ref=e72]
+              - cell "128 KB" [ref=e73]
+              - cell "0" [ref=e74]
+              - cell "9/21/2025, 7:11:08 PM" [ref=e75]
+              - cell "—" [ref=e76]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e77]:
+                - generic [ref=e78]:
+                  - button "Preview" [ref=e79] [cursor=pointer]
+                  - button "Download" [ref=e80] [cursor=pointer]
+                  - button "Share" [ref=e81] [cursor=pointer]
+                  - combobox [ref=e82]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e83] [cursor=pointer]
+                  - button "Grant" [ref=e84] [cursor=pointer]
+                  - button "Revoke" [ref=e85] [cursor=pointer]
+                  - generic [ref=e86]:
+                    - textbox "tags (a,b)" [ref=e87]
+                    - button "+ Tags" [ref=e88] [cursor=pointer]
+                    - button "– Tags" [ref=e89] [cursor=pointer]
+            - row "file_1758462068029640399 Associate Software Engineer (Product Engineering).pdf user1 131 KB 0 9/21/2025, 7:11:08 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e90]:
+              - cell "file_1758462068029640399" [ref=e91]
+              - cell "Associate Software Engineer (Product Engineering).pdf" [ref=e92]
+              - cell "user1" [ref=e93]
+              - cell "131 KB" [ref=e94]
+              - cell "0" [ref=e95]
+              - cell "9/21/2025, 7:11:08 PM" [ref=e96]
+              - cell "—" [ref=e97]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e98]:
+                - generic [ref=e99]:
+                  - button "Preview" [ref=e100] [cursor=pointer]
+                  - button "Download" [ref=e101] [cursor=pointer]
+                  - button "Share" [ref=e102] [cursor=pointer]
+                  - combobox [ref=e103]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e104] [cursor=pointer]
+                  - button "Grant" [ref=e105] [cursor=pointer]
+                  - button "Revoke" [ref=e106] [cursor=pointer]
+                  - generic [ref=e107]:
+                    - textbox "tags (a,b)" [ref=e108]
+                    - button "+ Tags" [ref=e109] [cursor=pointer]
+                    - button "– Tags" [ref=e110] [cursor=pointer]
+            - row "file_1758462067965639881 resume (17) (1).pdf user1 125 KB 0 9/21/2025, 7:11:08 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e111]:
+              - cell "file_1758462067965639881" [ref=e112]
+              - cell "resume (17) (1).pdf" [ref=e113]
+              - cell "user1" [ref=e114]
+              - cell "125 KB" [ref=e115]
+              - cell "0" [ref=e116]
+              - cell "9/21/2025, 7:11:08 PM" [ref=e117]
+              - cell "—" [ref=e118]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e119]:
+                - generic [ref=e120]:
+                  - button "Preview" [ref=e121] [cursor=pointer]
+                  - button "Download" [ref=e122] [cursor=pointer]
+                  - button "Share" [ref=e123] [cursor=pointer]
+                  - combobox [ref=e124]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e125] [cursor=pointer]
+                  - button "Grant" [ref=e126] [cursor=pointer]
+                  - button "Revoke" [ref=e127] [cursor=pointer]
+                  - generic [ref=e128]:
+                    - textbox "tags (a,b)" [ref=e129]
+                    - button "+ Tags" [ref=e130] [cursor=pointer]
+                    - button "– Tags" [ref=e131] [cursor=pointer]
+            - row "file_1758460741284255026 payment-receipt.pdf user1 21.3 KB 0 9/21/2025, 6:49:01 PM cool, jimjam Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e132]:
+              - cell "file_1758460741284255026" [ref=e133]
+              - cell "payment-receipt.pdf" [ref=e134]
+              - cell "user1" [ref=e135]
+              - cell "21.3 KB" [ref=e136]
+              - cell "0" [ref=e137]
+              - cell "9/21/2025, 6:49:01 PM" [ref=e138]
+              - cell "cool, jimjam" [ref=e139]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e140]:
+                - generic [ref=e141]:
+                  - button "Preview" [ref=e142] [cursor=pointer]
+                  - button "Download" [ref=e143] [cursor=pointer]
+                  - button "Share" [ref=e144] [cursor=pointer]
+                  - combobox [ref=e145]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e146] [cursor=pointer]
+                  - button "Grant" [ref=e147] [cursor=pointer]
+                  - button "Revoke" [ref=e148] [cursor=pointer]
+                  - generic [ref=e149]:
+                    - textbox "tags (a,b)" [ref=e150]
+                    - button "+ Tags" [ref=e151] [cursor=pointer]
+                    - button "– Tags" [ref=e152] [cursor=pointer]
+            - row "file_1758457456446974937 VitAA Output.pdf user1 84.6 KB 0 9/21/2025, 5:54:16 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e153]:
+              - cell "file_1758457456446974937" [ref=e154]
+              - cell "VitAA Output.pdf" [ref=e155]
+              - cell "user1" [ref=e156]
+              - cell "84.6 KB" [ref=e157]
+              - cell "0" [ref=e158]
+              - cell "9/21/2025, 5:54:16 PM" [ref=e159]
+              - cell "—" [ref=e160]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e161]:
+                - generic [ref=e162]:
+                  - button "Preview" [ref=e163] [cursor=pointer]
+                  - button "Download" [ref=e164] [cursor=pointer]
+                  - button "Share" [ref=e165] [cursor=pointer]
+                  - combobox [ref=e166]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e167] [cursor=pointer]
+                  - button "Grant" [ref=e168] [cursor=pointer]
+                  - button "Revoke" [ref=e169] [cursor=pointer]
+                  - generic [ref=e170]:
+                    - textbox "tags (a,b)" [ref=e171]
+                    - button "+ Tags" [ref=e172] [cursor=pointer]
+                    - button "– Tags" [ref=e173] [cursor=pointer]
+            - row "file_1758371939760213346 idcard.pdf user1 133 KB 1 9/20/2025, 6:08:59 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e174]:
+              - cell "file_1758371939760213346" [ref=e175]
+              - cell "idcard.pdf" [ref=e176]
+              - cell "user1" [ref=e177]
+              - cell "133 KB" [ref=e178]
+              - cell "1" [ref=e179]
+              - cell "9/20/2025, 6:08:59 PM" [ref=e180]
+              - cell "—" [ref=e181]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e182]:
+                - generic [ref=e183]:
+                  - button "Preview" [ref=e184] [cursor=pointer]
+                  - button "Download" [ref=e185] [cursor=pointer]
+                  - button "Share" [ref=e186] [cursor=pointer]
+                  - combobox [ref=e187]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e188] [cursor=pointer]
+                  - button "Grant" [ref=e189] [cursor=pointer]
+                  - button "Revoke" [ref=e190] [cursor=pointer]
+                  - generic [ref=e191]:
+                    - textbox "tags (a,b)" [ref=e192]
+                    - button "+ Tags" [ref=e193] [cursor=pointer]
+                    - button "– Tags" [ref=e194] [cursor=pointer]
+            - row "file_1758371919703103893 idcard.pdf user1 133 KB 0 9/20/2025, 6:08:39 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e195]:
+              - cell "file_1758371919703103893" [ref=e196]
+              - cell "idcard.pdf" [ref=e197]
+              - cell "user1" [ref=e198]
+              - cell "133 KB" [ref=e199]
+              - cell "0" [ref=e200]
+              - cell "9/20/2025, 6:08:39 PM" [ref=e201]
+              - cell "—" [ref=e202]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e203]:
+                - generic [ref=e204]:
+                  - button "Preview" [ref=e205] [cursor=pointer]
+                  - button "Download" [ref=e206] [cursor=pointer]
+                  - button "Share" [ref=e207] [cursor=pointer]
+                  - combobox [ref=e208]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e209] [cursor=pointer]
+                  - button "Grant" [ref=e210] [cursor=pointer]
+                  - button "Revoke" [ref=e211] [cursor=pointer]
+                  - generic [ref=e212]:
+                    - textbox "tags (a,b)" [ref=e213]
+                    - button "+ Tags" [ref=e214] [cursor=pointer]
+                    - button "– Tags" [ref=e215] [cursor=pointer]
+            - row "file_1758371901811795333 scorecard.pdf user1 501 KB 0 9/20/2025, 6:08:21 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e216]:
+              - cell "file_1758371901811795333" [ref=e217]
+              - cell "scorecard.pdf" [ref=e218]
+              - cell "user1" [ref=e219]
+              - cell "501 KB" [ref=e220]
+              - cell "0" [ref=e221]
+              - cell "9/20/2025, 6:08:21 PM" [ref=e222]
+              - cell "—" [ref=e223]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e224]:
+                - generic [ref=e225]:
+                  - button "Preview" [ref=e226] [cursor=pointer]
+                  - button "Download" [ref=e227] [cursor=pointer]
+                  - button "Share" [ref=e228] [cursor=pointer]
+                  - combobox [ref=e229]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e230] [cursor=pointer]
+                  - button "Grant" [ref=e231] [cursor=pointer]
+                  - button "Revoke" [ref=e232] [cursor=pointer]
+                  - generic [ref=e233]:
+                    - textbox "tags (a,b)" [ref=e234]
+                    - button "+ Tags" [ref=e235] [cursor=pointer]
+                    - button "– Tags" [ref=e236] [cursor=pointer]
+            - row "file_1758371901785477258 resume-102.pdf user1 132 KB 0 9/20/2025, 6:08:21 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e237]:
+              - cell "file_1758371901785477258" [ref=e238]
+              - cell "resume-102.pdf" [ref=e239]
+              - cell "user1" [ref=e240]
+              - cell "132 KB" [ref=e241]
+              - cell "0" [ref=e242]
+              - cell "9/20/2025, 6:08:21 PM" [ref=e243]
+              - cell "—" [ref=e244]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e245]:
+                - generic [ref=e246]:
+                  - button "Preview" [ref=e247] [cursor=pointer]
+                  - button "Download" [ref=e248] [cursor=pointer]
+                  - button "Share" [ref=e249] [cursor=pointer]
+                  - combobox [ref=e250]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e251] [cursor=pointer]
+                  - button "Grant" [ref=e252] [cursor=pointer]
+                  - button "Revoke" [ref=e253] [cursor=pointer]
+                  - generic [ref=e254]:
+                    - textbox "tags (a,b)" [ref=e255]
+                    - button "+ Tags" [ref=e256] [cursor=pointer]
+                    - button "– Tags" [ref=e257] [cursor=pointer]
+            - row "file_1758371901730727687 nptel.pdf user1 166 KB 0 9/20/2025, 6:08:21 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e258]:
+              - cell "file_1758371901730727687" [ref=e259]
+              - cell "nptel.pdf" [ref=e260]
+              - cell "user1" [ref=e261]
+              - cell "166 KB" [ref=e262]
+              - cell "0" [ref=e263]
+              - cell "9/20/2025, 6:08:21 PM" [ref=e264]
+              - cell "—" [ref=e265]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e266]:
+                - generic [ref=e267]:
+                  - button "Preview" [ref=e268] [cursor=pointer]
+                  - button "Download" [ref=e269] [cursor=pointer]
+                  - button "Share" [ref=e270] [cursor=pointer]
+                  - combobox [ref=e271]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e272] [cursor=pointer]
+                  - button "Grant" [ref=e273] [cursor=pointer]
+                  - button "Revoke" [ref=e274] [cursor=pointer]
+                  - generic [ref=e275]:
+                    - textbox "tags (a,b)" [ref=e276]
+                    - button "+ Tags" [ref=e277] [cursor=pointer]
+                    - button "– Tags" [ref=e278] [cursor=pointer]
+            - row "file_1758312804687730428 chubb shortlist interview.xlsx user1 12.1 KB 0 9/20/2025, 1:43:24 AM shortlist Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e279]:
+              - cell "file_1758312804687730428" [ref=e280]
+              - cell "chubb shortlist interview.xlsx" [ref=e281]
+              - cell "user1" [ref=e282]
+              - cell "12.1 KB" [ref=e283]
+              - cell "0" [ref=e284]
+              - cell "9/20/2025, 1:43:24 AM" [ref=e285]
+              - cell "shortlist" [ref=e286]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e287]:
+                - generic [ref=e288]:
+                  - button "Preview" [ref=e289] [cursor=pointer]
+                  - button "Download" [ref=e290] [cursor=pointer]
+                  - button "Share" [ref=e291] [cursor=pointer]
+                  - combobox [ref=e292]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e293] [cursor=pointer]
+                  - button "Grant" [ref=e294] [cursor=pointer]
+                  - button "Revoke" [ref=e295] [cursor=pointer]
+                  - generic [ref=e296]:
+                    - textbox "tags (a,b)" [ref=e297]
+                    - button "+ Tags" [ref=e298] [cursor=pointer]
+                    - button "– Tags" [ref=e299] [cursor=pointer]
+            - row "file_1758303602175435464 Ankan-Internship.docx.pdf user1 187 KB 2 9/19/2025, 11:10:02 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e300]:
+              - cell "file_1758303602175435464" [ref=e301]
+              - cell "Ankan-Internship.docx.pdf" [ref=e302]
+              - cell "user1" [ref=e303]
+              - cell "187 KB" [ref=e304]
+              - cell "2" [ref=e305]
+              - cell "9/19/2025, 11:10:02 PM" [ref=e306]
+              - cell "—" [ref=e307]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e308]:
+                - generic [ref=e309]:
+                  - button "Preview" [ref=e310] [cursor=pointer]
+                  - button "Download" [ref=e311] [cursor=pointer]
+                  - button "Share" [ref=e312] [cursor=pointer]
+                  - combobox [ref=e313]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e314] [cursor=pointer]
+                  - button "Grant" [ref=e315] [cursor=pointer]
+                  - button "Revoke" [ref=e316] [cursor=pointer]
+                  - generic [ref=e317]:
+                    - textbox "tags (a,b)" [ref=e318]
+                    - button "+ Tags" [ref=e319] [cursor=pointer]
+                    - button "– Tags" [ref=e320] [cursor=pointer]
+            - row "file_1758303600523889765 Ankan-Internship.docx.pdf user1 187 KB 0 9/19/2025, 11:10:00 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e321]:
+              - cell "file_1758303600523889765" [ref=e322]
+              - cell "Ankan-Internship.docx.pdf" [ref=e323]
+              - cell "user1" [ref=e324]
+              - cell "187 KB" [ref=e325]
+              - cell "0" [ref=e326]
+              - cell "9/19/2025, 11:10:00 PM" [ref=e327]
+              - cell "—" [ref=e328]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e329]:
+                - generic [ref=e330]:
+                  - button "Preview" [ref=e331] [cursor=pointer]
+                  - button "Download" [ref=e332] [cursor=pointer]
+                  - button "Share" [ref=e333] [cursor=pointer]
+                  - combobox [ref=e334]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e335] [cursor=pointer]
+                  - button "Grant" [ref=e336] [cursor=pointer]
+                  - button "Revoke" [ref=e337] [cursor=pointer]
+                  - generic [ref=e338]:
+                    - textbox "tags (a,b)" [ref=e339]
+                    - button "+ Tags" [ref=e340] [cursor=pointer]
+                    - button "– Tags" [ref=e341] [cursor=pointer]
+            - row "file_1758303546445710157 AWS Certified Solutions Architect - Associate certificate (4).pdf user1 29.5 KB 0 9/19/2025, 11:09:06 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e342]:
+              - cell "file_1758303546445710157" [ref=e343]
+              - cell "AWS Certified Solutions Architect - Associate certificate (4).pdf" [ref=e344]
+              - cell "user1" [ref=e345]
+              - cell "29.5 KB" [ref=e346]
+              - cell "0" [ref=e347]
+              - cell "9/19/2025, 11:09:06 PM" [ref=e348]
+              - cell "—" [ref=e349]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e350]:
+                - generic [ref=e351]:
+                  - button "Preview" [ref=e352] [cursor=pointer]
+                  - button "Download" [ref=e353] [cursor=pointer]
+                  - button "Share" [ref=e354] [cursor=pointer]
+                  - combobox [ref=e355]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e356] [cursor=pointer]
+                  - button "Grant" [ref=e357] [cursor=pointer]
+                  - button "Revoke" [ref=e358] [cursor=pointer]
+                  - generic [ref=e359]:
+                    - textbox "tags (a,b)" [ref=e360]
+                    - button "+ Tags" [ref=e361] [cursor=pointer]
+                    - button "– Tags" [ref=e362] [cursor=pointer]
+            - row "file_1758298796257064361 Ankan_Das_PhonePe_Cover_Letter_One_Page.pdf user1 2.8 KB 0 9/19/2025, 9:49:56 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e363]:
+              - cell "file_1758298796257064361" [ref=e364]
+              - cell "Ankan_Das_PhonePe_Cover_Letter_One_Page.pdf" [ref=e365]
+              - cell "user1" [ref=e366]
+              - cell "2.8 KB" [ref=e367]
+              - cell "0" [ref=e368]
+              - cell "9/19/2025, 9:49:56 PM" [ref=e369]
+              - cell "—" [ref=e370]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e371]:
+                - generic [ref=e372]:
+                  - button "Preview" [ref=e373] [cursor=pointer]
+                  - button "Download" [ref=e374] [cursor=pointer]
+                  - button "Share" [ref=e375] [cursor=pointer]
+                  - combobox [ref=e376]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e377] [cursor=pointer]
+                  - button "Grant" [ref=e378] [cursor=pointer]
+                  - button "Revoke" [ref=e379] [cursor=pointer]
+                  - generic [ref=e380]:
+                    - textbox "tags (a,b)" [ref=e381]
+                    - button "+ Tags" [ref=e382] [cursor=pointer]
+                    - button "– Tags" [ref=e383] [cursor=pointer]
+            - row "file_1758298583725627210 code.pdf user1 140 KB 3 9/19/2025, 9:46:23 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e384]:
+              - cell "file_1758298583725627210" [ref=e385]
+              - cell "code.pdf" [ref=e386]
+              - cell "user1" [ref=e387]
+              - cell "140 KB" [ref=e388]
+              - cell "3" [ref=e389]
+              - cell "9/19/2025, 9:46:23 PM" [ref=e390]
+              - cell "—" [ref=e391]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e392]:
+                - generic [ref=e393]:
+                  - button "Preview" [ref=e394] [cursor=pointer]
+                  - button "Download" [ref=e395] [cursor=pointer]
+                  - button "Share" [ref=e396] [cursor=pointer]
+                  - combobox [ref=e397]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e398] [cursor=pointer]
+                  - button "Grant" [ref=e399] [cursor=pointer]
+                  - button "Revoke" [ref=e400] [cursor=pointer]
+                  - generic [ref=e401]:
+                    - textbox "tags (a,b)" [ref=e402]
+                    - button "+ Tags" [ref=e403] [cursor=pointer]
+                    - button "– Tags" [ref=e404] [cursor=pointer]
+            - row "file_1758202192990198560 resume (14).pdf user1 136 KB 3 9/18/2025, 6:59:53 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e405]:
+              - cell "file_1758202192990198560" [ref=e406]
+              - cell "resume (14).pdf" [ref=e407]
+              - cell "user1" [ref=e408]
+              - cell "136 KB" [ref=e409]
+              - cell "3" [ref=e410]
+              - cell "9/18/2025, 6:59:53 PM" [ref=e411]
+              - cell "—" [ref=e412]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e413]:
+                - generic [ref=e414]:
+                  - button "Preview" [ref=e415] [cursor=pointer]
+                  - button "Download" [ref=e416] [cursor=pointer]
+                  - button "Share" [ref=e417] [cursor=pointer]
+                  - combobox [ref=e418]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e419] [cursor=pointer]
+                  - button "Grant" [ref=e420] [cursor=pointer]
+                  - button "Revoke" [ref=e421] [cursor=pointer]
+                  - generic [ref=e422]:
+                    - textbox "tags (a,b)" [ref=e423]
+                    - button "+ Tags" [ref=e424] [cursor=pointer]
+                    - button "– Tags" [ref=e425] [cursor=pointer]
+            - row "file_1758201762755259252 resume (8).pdf user2 136 KB 1 9/18/2025, 6:52:42 PM old-resume Preview Download —" [ref=e426]:
+              - cell "file_1758201762755259252" [ref=e427]
+              - cell "resume (8).pdf" [ref=e428]
+              - cell "user2" [ref=e429]
+              - cell "136 KB" [ref=e430]
+              - cell "1" [ref=e431]
+              - cell "9/18/2025, 6:52:42 PM" [ref=e432]
+              - cell "old-resume" [ref=e433]
+              - cell "Preview Download —" [ref=e434]:
+                - generic [ref=e435]:
+                  - button "Preview" [ref=e436] [cursor=pointer]
+                  - button "Download" [ref=e437] [cursor=pointer]
+                  - generic [ref=e438]: —
+            - row "file_1758195621129130320 resume (18).pdf user1 125 KB 0 9/18/2025, 5:10:21 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e439]:
+              - cell "file_1758195621129130320" [ref=e440]
+              - cell "resume (18).pdf" [ref=e441]
+              - cell "user1" [ref=e442]
+              - cell "125 KB" [ref=e443]
+              - cell "0" [ref=e444]
+              - cell "9/18/2025, 5:10:21 PM" [ref=e445]
+              - cell "—" [ref=e446]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e447]:
+                - generic [ref=e448]:
+                  - button "Preview" [ref=e449] [cursor=pointer]
+                  - button "Download" [ref=e450] [cursor=pointer]
+                  - button "Share" [ref=e451] [cursor=pointer]
+                  - combobox [ref=e452]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e453] [cursor=pointer]
+                  - button "Grant" [ref=e454] [cursor=pointer]
+                  - button "Revoke" [ref=e455] [cursor=pointer]
+                  - generic [ref=e456]:
+                    - textbox "tags (a,b)" [ref=e457]
+                    - button "+ Tags" [ref=e458] [cursor=pointer]
+                    - button "– Tags" [ref=e459] [cursor=pointer]
+            - row "file_1758195621095321674 Case Study_ TCP Expolinear Congestion Control Algorithm.pdf user1 66.5 KB 0 9/18/2025, 5:10:21 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e460]:
+              - cell "file_1758195621095321674" [ref=e461]
+              - cell "Case Study_ TCP Expolinear Congestion Control Algorithm.pdf" [ref=e462]
+              - cell "user1" [ref=e463]
+              - cell "66.5 KB" [ref=e464]
+              - cell "0" [ref=e465]
+              - cell "9/18/2025, 5:10:21 PM" [ref=e466]
+              - cell "—" [ref=e467]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e468]:
+                - generic [ref=e469]:
+                  - button "Preview" [ref=e470] [cursor=pointer]
+                  - button "Download" [ref=e471] [cursor=pointer]
+                  - button "Share" [ref=e472] [cursor=pointer]
+                  - combobox [ref=e473]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e474] [cursor=pointer]
+                  - button "Grant" [ref=e475] [cursor=pointer]
+                  - button "Revoke" [ref=e476] [cursor=pointer]
+                  - generic [ref=e477]:
+                    - textbox "tags (a,b)" [ref=e478]
+                    - button "+ Tags" [ref=e479] [cursor=pointer]
+                    - button "– Tags" [ref=e480] [cursor=pointer]
+            - row "file_1758195621057737754 Associate Software Engineer (Product Engineering).pdf user1 131 KB 0 9/18/2025, 5:10:21 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e481]:
+              - cell "file_1758195621057737754" [ref=e482]
+              - cell "Associate Software Engineer (Product Engineering).pdf" [ref=e483]
+              - cell "user1" [ref=e484]
+              - cell "131 KB" [ref=e485]
+              - cell "0" [ref=e486]
+              - cell "9/18/2025, 5:10:21 PM" [ref=e487]
+              - cell "—" [ref=e488]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e489]:
+                - generic [ref=e490]:
+                  - button "Preview" [ref=e491] [cursor=pointer]
+                  - button "Download" [ref=e492] [cursor=pointer]
+                  - button "Share" [ref=e493] [cursor=pointer]
+                  - combobox [ref=e494]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e495] [cursor=pointer]
+                  - button "Grant" [ref=e496] [cursor=pointer]
+                  - button "Revoke" [ref=e497] [cursor=pointer]
+                  - generic [ref=e498]:
+                    - textbox "tags (a,b)" [ref=e499]
+                    - button "+ Tags" [ref=e500] [cursor=pointer]
+                    - button "– Tags" [ref=e501] [cursor=pointer]
+            - row "file_1758123276237880294 a.txt user1 2 B 0 9/17/2025, 9:04:36 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e502]:
+              - cell "file_1758123276237880294" [ref=e503]
+              - cell "a.txt" [ref=e504]
+              - cell "user1" [ref=e505]
+              - cell "2 B" [ref=e506]
+              - cell "0" [ref=e507]
+              - cell "9/17/2025, 9:04:36 PM" [ref=e508]
+              - cell "—" [ref=e509]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e510]:
+                - generic [ref=e511]:
+                  - button "Preview" [ref=e512] [cursor=pointer]
+                  - button "Download" [ref=e513] [cursor=pointer]
+                  - button "Share" [ref=e514] [cursor=pointer]
+                  - combobox [ref=e515]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e516] [cursor=pointer]
+                  - button "Grant" [ref=e517] [cursor=pointer]
+                  - button "Revoke" [ref=e518] [cursor=pointer]
+                  - generic [ref=e519]:
+                    - textbox "tags (a,b)" [ref=e520]
+                    - button "+ Tags" [ref=e521] [cursor=pointer]
+                    - button "– Tags" [ref=e522] [cursor=pointer]
+            - row "file_1758122379120693891 b.txt user1 2 B 0 9/17/2025, 8:49:39 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e523]:
+              - cell "file_1758122379120693891" [ref=e524]
+              - cell "b.txt" [ref=e525]
+              - cell "user1" [ref=e526]
+              - cell "2 B" [ref=e527]
+              - cell "0" [ref=e528]
+              - cell "9/17/2025, 8:49:39 PM" [ref=e529]
+              - cell "—" [ref=e530]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e531]:
+                - generic [ref=e532]:
+                  - button "Preview" [ref=e533] [cursor=pointer]
+                  - button "Download" [ref=e534] [cursor=pointer]
+                  - button "Share" [ref=e535] [cursor=pointer]
+                  - combobox [ref=e536]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e537] [cursor=pointer]
+                  - button "Grant" [ref=e538] [cursor=pointer]
+                  - button "Revoke" [ref=e539] [cursor=pointer]
+                  - generic [ref=e540]:
+                    - textbox "tags (a,b)" [ref=e541]
+                    - button "+ Tags" [ref=e542] [cursor=pointer]
+                    - button "– Tags" [ref=e543] [cursor=pointer]
+            - row "file_1758122379104588688 a.txt user1 2 B 0 9/17/2025, 8:49:39 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e544]:
+              - cell "file_1758122379104588688" [ref=e545]
+              - cell "a.txt" [ref=e546]
+              - cell "user1" [ref=e547]
+              - cell "2 B" [ref=e548]
+              - cell "0" [ref=e549]
+              - cell "9/17/2025, 8:49:39 PM" [ref=e550]
+              - cell "—" [ref=e551]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e552]:
+                - generic [ref=e553]:
+                  - button "Preview" [ref=e554] [cursor=pointer]
+                  - button "Download" [ref=e555] [cursor=pointer]
+                  - button "Share" [ref=e556] [cursor=pointer]
+                  - combobox [ref=e557]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e558] [cursor=pointer]
+                  - button "Grant" [ref=e559] [cursor=pointer]
+                  - button "Revoke" [ref=e560] [cursor=pointer]
+                  - generic [ref=e561]:
+                    - textbox "tags (a,b)" [ref=e562]
+                    - button "+ Tags" [ref=e563] [cursor=pointer]
+                    - button "– Tags" [ref=e564] [cursor=pointer]
+            - row "file_1758122262647479682 b.txt user1 2 B 0 9/17/2025, 8:47:42 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e565]:
+              - cell "file_1758122262647479682" [ref=e566]
+              - cell "b.txt" [ref=e567]
+              - cell "user1" [ref=e568]
+              - cell "2 B" [ref=e569]
+              - cell "0" [ref=e570]
+              - cell "9/17/2025, 8:47:42 PM" [ref=e571]
+              - cell "—" [ref=e572]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e573]:
+                - generic [ref=e574]:
+                  - button "Preview" [ref=e575] [cursor=pointer]
+                  - button "Download" [ref=e576] [cursor=pointer]
+                  - button "Share" [ref=e577] [cursor=pointer]
+                  - combobox [ref=e578]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e579] [cursor=pointer]
+                  - button "Grant" [ref=e580] [cursor=pointer]
+                  - button "Revoke" [ref=e581] [cursor=pointer]
+                  - generic [ref=e582]:
+                    - textbox "tags (a,b)" [ref=e583]
+                    - button "+ Tags" [ref=e584] [cursor=pointer]
+                    - button "– Tags" [ref=e585] [cursor=pointer]
+            - row "file_1758122262610513132 a.txt user1 2 B 0 9/17/2025, 8:47:42 PM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e586]:
+              - cell "file_1758122262610513132" [ref=e587]
+              - cell "a.txt" [ref=e588]
+              - cell "user1" [ref=e589]
+              - cell "2 B" [ref=e590]
+              - cell "0" [ref=e591]
+              - cell "9/17/2025, 8:47:42 PM" [ref=e592]
+              - cell "—" [ref=e593]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e594]:
+                - generic [ref=e595]:
+                  - button "Preview" [ref=e596] [cursor=pointer]
+                  - button "Download" [ref=e597] [cursor=pointer]
+                  - button "Share" [ref=e598] [cursor=pointer]
+                  - combobox [ref=e599]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e600] [cursor=pointer]
+                  - button "Grant" [ref=e601] [cursor=pointer]
+                  - button "Revoke" [ref=e602] [cursor=pointer]
+                  - generic [ref=e603]:
+                    - textbox "tags (a,b)" [ref=e604]
+                    - button "+ Tags" [ref=e605] [cursor=pointer]
+                    - button "– Tags" [ref=e606] [cursor=pointer]
+            - row "file_1758058762770573078 hello.txt user1 17 B 0 9/17/2025, 3:09:22 AM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e607]:
+              - cell "file_1758058762770573078" [ref=e608]
+              - cell "hello.txt" [ref=e609]
+              - cell "user1" [ref=e610]
+              - cell "17 B" [ref=e611]
+              - cell "0" [ref=e612]
+              - cell "9/17/2025, 3:09:22 AM" [ref=e613]
+              - cell "—" [ref=e614]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e615]:
+                - generic [ref=e616]:
+                  - button "Preview" [ref=e617] [cursor=pointer]
+                  - button "Download" [ref=e618] [cursor=pointer]
+                  - button "Share" [ref=e619] [cursor=pointer]
+                  - combobox [ref=e620]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e621] [cursor=pointer]
+                  - button "Grant" [ref=e622] [cursor=pointer]
+                  - button "Revoke" [ref=e623] [cursor=pointer]
+                  - generic [ref=e624]:
+                    - textbox "tags (a,b)" [ref=e625]
+                    - button "+ Tags" [ref=e626] [cursor=pointer]
+                    - button "– Tags" [ref=e627] [cursor=pointer]
+            - row "file_1758054973123323450 hello.txt user1 17 B 0 9/17/2025, 2:06:13 AM pdf, work Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e628]:
+              - cell "file_1758054973123323450" [ref=e629]
+              - cell "hello.txt" [ref=e630]
+              - cell "user1" [ref=e631]
+              - cell "17 B" [ref=e632]
+              - cell "0" [ref=e633]
+              - cell "9/17/2025, 2:06:13 AM" [ref=e634]
+              - cell "pdf, work" [ref=e635]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e636]:
+                - generic [ref=e637]:
+                  - button "Preview" [ref=e638] [cursor=pointer]
+                  - button "Download" [ref=e639] [cursor=pointer]
+                  - button "Share" [ref=e640] [cursor=pointer]
+                  - combobox [ref=e641]:
+                    - option "(No folder)" [selected]
+                    - option "folder_1758545062816"
+                    - option "folder_1758540512705"
+                    - option "postman-folder-1758535806406"
+                    - option "postman-folder-1758535736708"
+                    - option "order-book"
+                    - option "orders"
+                    - option "hotdog"
+                    - option "dum dum"
+                    - option "folder"
+                  - button "Move" [ref=e642] [cursor=pointer]
+                  - button "Grant" [ref=e643] [cursor=pointer]
+                  - button "Revoke" [ref=e644] [cursor=pointer]
+                  - generic [ref=e645]:
+                    - textbox "tags (a,b)" [ref=e646]
+                    - button "+ Tags" [ref=e647] [cursor=pointer]
+                    - button "– Tags" [ref=e648] [cursor=pointer]
+        - paragraph [ref=e649]: Showing 28 file(s) (all you own or can access).
+```

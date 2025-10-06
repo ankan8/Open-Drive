@@ -1,0 +1,446 @@
+{
+	"info": {
+		"_postman_id": "b8089056-3f64-40ae-a102-50771106d3ee",
+		"name": "Open-Drive API",
+		"description": "API documentation for a file storage vault (GraphQL+REST)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33147801"
+	},
+	"item": [
+		{
+			"name": "mutations",
+			"item": [
+				{
+					"name": "shareFilePublic",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation shareFilePublic ($fileID: String!, $requesterID: String!) {\n    shareFilePublic (fileID: $fileID, requesterID: $requesterID) {\n        id\n        visibility\n        shareToken\n    }\n}",
+								"variables": "{\n  \"fileID\": \"file_1758475250782189578\",\n  \"requesterID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "makeFilePrivate",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation makeFilePrivate ($fileID: String!, $requesterID: String!) {\n    makeFilePrivate (fileID: $fileID, requesterID: $requesterID) {\n        id\n        visibility\n        shareToken\n    }\n}",
+								"variables": "{\n  \"fileID\": \"\",\n  \"requesterID\": \"\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{url}}",
+							"host": [
+								"{{url}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteFile",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation deleteFile ($fileID: String!, $requesterID: String!) {\n    deleteFile (fileID: $fileID, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758475645131038850\",\n  \"requesterID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "addTags",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation addTags ($fileID: String!, $tags: [String!]!, $requesterID: String!) {\n    addTags (fileID: $fileID, tags: $tags, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758312804687730428\",\n  \"tags\": [\n    \"available\"\n  ],\n  \"requesterID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "removeTags",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation removeTags ($fileID: String!, $tags: [String!]!, $requesterID: String!) {\n    removeTags (fileID: $fileID, tags: $tags, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758312804687730428\",\n  \"tags\": [\n    \"available\"\n  ],\n  \"requesterID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation deleteUser ($userID: String!, $requesterID: String!) {\n    deleteUser (userID: $userID, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"userID\": \"bunny\",\n  \"requesterID\": \"admin\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "grantAccess",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation grantAccess ($fileID: String!, $userID: String!, $requesterID: String!) {\n    grantAccess (fileID: $fileID, userID: $userID, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758298583725627210\",\n  \"userID\": \"user1\",\n  \"requesterID\": \"admin\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "revokeAccess",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation revokeAccess ($fileID: String!, $userID: String!, $requesterID: String!) {\n    revokeAccess (fileID: $fileID, userID: $userID, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758298583725627210\",\n  \"userID\": \"user2\",\n  \"requesterID\": \"admin\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "createFolder",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation createFolder ($name: String!, $ownerID: String!, $requesterID: String!) {\n    createFolder (name: $name, ownerID: $ownerID, requesterID: $requesterID) {\n        id\n        name\n        ownerID\n        createdAt\n    }\n}",
+								"variables": "{\n  \"name\": \"hotdog\",\n  \"ownerID\": \"user1\",\n  \"requesterID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "_noop",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{userId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation _noop {\n    _noop\n}",
+								"variables": "{}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "noauth"
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "queries",
+			"item": [
+				{
+					"name": "health",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query health {\n    health\n}",
+								"variables": "{}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "version",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query version {\n    version\n}",
+								"variables": "{}"
+							}
+						},
+						"url": {
+							"raw": "{{url}}",
+							"host": [
+								"{{url}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "files",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query files ($filter: FileFilter, $page: Page!) {\n    files (filter: $filter, page: $page) {\n        total\n    }\n}",
+								"variables": "{\n  \"filter\": {\n    \"ownerID\": \"user1\",\n    \"filename\": null,\n    \"mime\": null,\n    \"sizeMin\": null,\n    \"sizeMax\": null,\n    \"dateFrom\": null,\n    \"dateTo\": null,\n    \"tagsAny\": null,\n    \"ownedOrAccessibleBy\": null,\n    \"folderID\": null\n  },\n  \"page\": {\n    \"limit\": 10,\n    \"offset\": 0\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "storageStats",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query storageStats ($ownerID: String!) {\n    storageStats (ownerID: $ownerID) {\n        ownerID\n        usedBytes\n        originalBytes\n        savingsBytes\n        savingsPercent\n    }\n}",
+								"variables": "{\n  \"ownerID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "adminFiles",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query adminFiles ($requesterID: String!, $filter: FileFilter, $page: Page!) {\n    adminFiles (requesterID: $requesterID, filter: $filter, page: $page) {\n        total\n    }\n}",
+								"variables": "{\n  \"requesterID\": \"admin\",\n  \"filter\": {\n    \"ownerID\": \"user1\",\n    \"ownerLike\": null,\n    \"filename\": null,\n    \"mime\": null,\n    \"sizeMin\": null,\n    \"sizeMax\": null,\n    \"tagsAny\": null,\n    \"ownedOrAccessibleBy\": null,\n    \"folderID\": null\n  },\n  \"page\": {\n    \"limit\": 10,\n    \"offset\": 0\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "folders",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query folders ($ownerID: String!) {\n    folders (ownerID: $ownerID) {\n        id\n        name\n        ownerID\n        createdAt\n    }\n}",
+								"variables": "{\n  \"ownerID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "",
+			"type": "any",
+			"description": "URL for the request."
+		}
+	]
+}

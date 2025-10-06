@@ -1,0 +1,245 @@
+"""Custom scalar for date-time fields (ISO-8601 strings)."""
+scalar Time
+
+"""Root query type for fetching data."""
+type Query {
+  """Health check endpoint — returns 'OK' if the server is alive."""
+  health: String!
+
+  """Returns the current backend version string."""
+  version: String!
+}
+
+"""Root mutation type for write operations."""
+type Mutation {
+  """No-op mutation, useful for testing schema setup."""
+  _noop: Boolean!
+}
+
+"""Result returned after a file upload operation."""
+type UploadResult {
+  """Unique file ID generated after upload."""
+  fileID: String!
+
+  """Content hash (e.g., SHA-256) for deduplication."""
+  hash: String!
+
+  """MIME type of the uploaded file (detected)."""
+  mime: String!
+
+  """Size of the uploaded file in bytes."""
+  size: Int!
+
+  """True if this file was deduplicated (content already existed)."""
+  deduped: Boolean!
+
+  """Timestamp when the file was uploaded."""
+  uploaded: Time!
+}
+
+extend type Mutation {
+  """Uploads a file for a given owner."""
+  uploadFile(ownerID: String!, filename: String!): UploadResult!
+}
+
+"""Result for file sharing mutations (public/private)."""
+type ShareResult {
+  """ID of the shared file."""
+  id: String!
+
+  """Visibility: 'public' or 'private'."""
+  visibility: String!
+
+  """Public share token (only if visibility = 'public')."""
+  shareToken: String
+}
+
+extend type Mutation {
+  """Make a file publicly accessible via shareToken."""
+  shareFilePublic(fileID: String!, requesterID: String!): ShareResult!
+
+  """Make a file private (remove public sharing)."""
+  makeFilePrivate(fileID: String!, requesterID: String!): ShareResult!
+
+  """Delete a file (owner only, respects dedup reference counts)."""
+  deleteFile(fileID: String!, requesterID: String!): Boolean!
+}
+
+"""Filter options for listing/searching files."""
+input FileFilter {
+  """Return only files owned by this user."""
+  ownerID: String
+
+  """Return files owned by users whose ID matches substring."""
+  ownerLike: String
+
+  """Exact filename match filter."""
+  filename: String
+
+  """MIME type filter."""
+  mime: String
+
+  """Minimum file size (bytes)."""
+  sizeMin: Int
+
+  """Maximum file size (bytes)."""
+  sizeMax: Int
+
+  """Return files uploaded after this date (inclusive)."""
+  dateFrom: Time
+
+  """Return files uploaded before this date (inclusive)."""
+  dateTo: Time
+
+  """Return files containing ANY of these tags."""
+  tagsAny: [String!]
+
+  """Return files owned OR accessible by this user."""
+  ownedOrAccessibleBy: String
+
+  """Return files only in this folder (if set)."""
+  folderID: String
+}
+
+"""Pagination parameters for queries."""
+input Page {
+  """Maximum rows to return."""
+  limit: Int!
+
+  """Row offset (0-based)."""
+  offset: Int!
+}
+
+"""Represents a single file item and its metadata."""
+type FileItem {
+  """Unique file ID."""
+  id: String!
+
+  """Original filename as uploaded by user."""
+  filename: String!
+
+  """Declared MIME type at upload time."""
+  declaredMime: String
+
+  """Owner user ID."""
+  ownerID: String!
+
+  """File size in bytes."""
+  size: Int!
+
+  """Upload timestamp."""
+  createdAt: Time!
+
+  """Underlying content ID (dedup layer)."""
+  contentID: String!
+
+  """Detected MIME type (after server-side validation)."""
+  mime: String!
+
+  """How many file records point to the same content (dedup refcount)."""
+  refCount: Int!
+
+  """Number of times this file has been downloaded."""
+  downloadCount: Int!
+
+  """Associated tags for this file."""
+  tags: [String!]!
+}
+
+"""List of files with pagination metadata."""
+type FileList {
+  """List of file items."""
+  items: [FileItem!]!
+
+  """Total matching rows (ignoring pagination)."""
+  total: Int!
+}
+
+extend type Query {
+  """List files owned or accessible by the requester, with optional filters."""
+  files(filter: FileFilter, page: Page!): FileList!
+}
+
+"""Aggregated storage usage statistics."""
+type StorageStats {
+  """Owner user ID."""
+  ownerID: String!
+
+  """Actual storage used in bytes (after deduplication)."""
+  usedBytes: Int!
+
+  """Total bytes without deduplication savings."""
+  originalBytes: Int!
+
+  """Saved bytes due to deduplication."""
+  savingsBytes: Int!
+
+  """Savings as percentage of original storage."""
+  savingsPercent: Float!
+}
+
+extend type Query {
+  """Return per-user storage usage and deduplication savings."""
+  storageStats(ownerID: String!): StorageStats!
+}
+
+extend type Mutation {
+  """Add tags to a file."""
+  addTags(fileID: String!, tags: [String!]!, requesterID: String!): Boolean!
+
+  """Remove tags from a file."""
+  removeTags(fileID: String!, tags: [String!]!, requesterID: String!): Boolean!
+
+  """Delete a user and all their files."""
+  deleteUser(userID: String!, requesterID: String!): Boolean!
+}
+
+extend type Query {
+  """Admin-only view of all files with filters."""
+  adminFiles(requesterID: String!, filter: FileFilter, page: Page!): FileList!
+}
+
+extend type Mutation {
+  """Admin uploads a file on behalf of any user."""
+  adminUpload(requesterID: String!, ownerID: String!, filename: String!): UploadResult!
+
+  """Grant another user access to a file (owner/admin only)."""
+  grantAccess(fileID: String!, userID: String!, requesterID: String!): Boolean!
+
+  """Revoke user access to a file (owner/admin only)."""
+  revokeAccess(fileID: String!, userID: String!, requesterID: String!): Boolean!
+}
+
+"""Represents a folder for organizing files."""
+type Folder {
+  """Folder unique ID."""
+  id: String!
+
+  """Folder display name."""
+  name: String!
+
+  """Owner user ID."""
+  ownerID: String!
+
+  """Creation timestamp."""
+  createdAt: Time!
+}
+
+extend type Query {
+  """List folders for a given user."""
+  folders(ownerID: String!): [Folder!]!
+}
+
+extend type Mutation {
+  """Create a folder for organizing files."""
+  createFolder(name: String!, ownerID: String!, requesterID: String!): Folder!
+
+  """Rename an existing folder."""
+  renameFolder(folderID: String!, name: String!, requesterID: String!): Boolean!
+
+  """Delete a folder (must be empty or handled by server logic)."""
+  deleteFolder(folderID: String!, requesterID: String!): Boolean!
+
+  """Move a file to a folder (folderID null = remove from folder)."""
+  moveFileToFolder(fileID: String!, folderID: String, requesterID: String!): Boolean!
+}

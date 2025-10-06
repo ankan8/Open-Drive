@@ -1,0 +1,1133 @@
+{
+	"info": {
+		"_postman_id": "b8089056-3f64-40ae-a102-50771106d3ee",
+		"name": "Open-Drive API",
+		"description": "API documentation for a file storage vault (GraphQL+REST)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33147801"
+	},
+	"item": [
+		{
+			"name": "mutations",
+			"item": [
+				{
+					"name": "shareFilePublic",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response has the required fields\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('shareFilePublic').that.is.an('object');\r",
+									"    \r",
+									"    const shareFilePublic = responseData.data.shareFilePublic;\r",
+									"    pm.expect(shareFilePublic).to.have.all.keys('id', 'visibility', 'shareToken');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"The visibility field should be either 'public' or 'private'\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.exist.and.to.be.an('object');\r",
+									"    pm.expect(responseData.data.shareFilePublic).to.exist.and.to.be.an('object');\r",
+									"    pm.expect([\"public\", \"private\"]).to.include(responseData.data.shareFilePublic.visibility);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Schema validation for the 'data' object structure\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('shareFilePublic').that.is.an('object');\r",
+									"    \r",
+									"    const shareFilePublic = responseData.data.shareFilePublic;\r",
+									"    pm.expect(shareFilePublic).to.have.all.keys('id', 'visibility', 'shareToken');\r",
+									"    pm.expect(shareFilePublic.id).to.be.a('string');\r",
+									"    pm.expect(shareFilePublic.visibility).to.be.a('string');\r",
+									"    pm.expect(shareFilePublic.shareToken).to.be.a('string');\r",
+									"});\r",
+									"var responseData = pm.response.json();\r",
+									"\r",
+									"// Test the response status code\r",
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"// Test the response time\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"// Test for required fields and their types\r",
+									"pm.test(\"Response has the required fields and types\", function () {\r",
+									"    pm.expect(responseData).to.be.an('object').that.has.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('shareFilePublic').that.is.an('object');\r",
+									"    \r",
+									"    const shareFilePublic = responseData.data.shareFilePublic;\r",
+									"    pm.expect(shareFilePublic).to.have.all.keys('id', 'visibility', 'shareToken');\r",
+									"    pm.expect(shareFilePublic.id).to.be.a('string');\r",
+									"    pm.expect(shareFilePublic.visibility).to.be.a('string');\r",
+									"    pm.expect(shareFilePublic.shareToken).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"// Test for visibility field values\r",
+									"pm.test(\"The visibility field should be either 'public' or 'private'\", function () {\r",
+									"    pm.expect([\"public\", \"private\"]).to.include(responseData.data.shareFilePublic.visibility);\r",
+									"});\r",
+									"\r",
+									"// Test for expected data presence\r",
+									"pm.test(\"Response body contains expected data\", function () {\r",
+									"    pm.expect(responseData.data.shareFilePublic.id).to.exist.and.to.be.a('string');\r",
+									"    pm.expect(responseData.data.shareFilePublic.visibility).to.exist.and.to.be.a('string');\r",
+									"    pm.expect(responseData.data.shareFilePublic.shareToken).to.exist.and.to.be.a('string');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation shareFilePublic ($fileID: String!, $requesterID: String!) {\n    shareFilePublic (fileID: $fileID, requesterID: $requesterID) {\n        id\n        visibility\n        shareToken\n    }\n}",
+								"variables": "{\n  \"fileID\": \"file_1758224251663039844\",\n  \"requesterID\": \"admin\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "makeFilePrivate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Validate the schema of the 'data' object\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.be.an('object');\r",
+									"    pm.expect(responseData.data.makeFilePrivate).to.be.an('object');\r",
+									"\r",
+									"    const makeFilePrivate = responseData.data.makeFilePrivate;\r",
+									"    pm.expect(makeFilePrivate).to.have.all.keys('id', 'visibility', 'shareToken');\r",
+									"    \r",
+									"    pm.expect(makeFilePrivate.id).to.be.a('string');\r",
+									"    pm.expect(makeFilePrivate.visibility).to.be.a('string');\r",
+									"    pm.expect(makeFilePrivate.shareToken).to.satisfy(function(token) {\r",
+									"        return token === null || typeof token === 'string';\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Visibility must be a non-empty string\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data.makeFilePrivate.visibility).to.exist.and.to.be.a('string').and.to.have.lengthOf.at.least(1, \"Visibility should not be empty\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"ShareToken should be either null or a valid string\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data.makeFilePrivate.shareToken).to.satisfy(function(token) {\r",
+									"        return token === null || (typeof token === 'string' && token.trim() !== '');\r",
+									"    }, \"ShareToken must be either null or a non-empty string\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation makeFilePrivate ($fileID: String!, $requesterID: String!) {\n    makeFilePrivate (fileID: $fileID, requesterID: $requesterID) {\n        id\n        visibility\n        shareToken\n    }\n}",
+								"variables": "{\n  \"fileID\": \"file_1758224251663039844\",\n  \"requesterID\": \"admin\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "addTags",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response has the required fields: data and addTags\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('addTags').that.is.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"addTags is a boolean value\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.be.an('object');\r",
+									"    pm.expect(responseData.data.addTags).to.be.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Validate the response schema against the expected structure\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('addTags').that.is.a('boolean');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation addTags ($fileID: String!, $tags: [String!]!, $requesterID: String!) {\n    addTags (fileID: $fileID, tags: $tags, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758201762755259252\",\n  \"tags\": [\n    \"old-resume\"\n  ],\n  \"requesterID\": \"user2\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "removeTags",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response content type is application/json\", function () {\r",
+									"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response schema is valid\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('removeTags').that.is.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"RemoveTags must be of boolean type\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.be.an('object');\r",
+									"    pm.expect(responseData.data.removeTags).to.be.a('boolean');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation removeTags ($fileID: String!, $tags: [String!]!, $requesterID: String!) {\n    removeTags (fileID: $fileID, tags: $tags, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758201762755259252\",\n  \"tags\": [\n    \"resume\"\n  ],\n  \"requesterID\": \"user2\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "grantAccess",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response schema contains 'data' object with 'grantAccess' boolean\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('grantAccess').that.is.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"GrantAccess should be of type boolean\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('grantAccess').that.is.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Ensure that the Content-Type is 'application/json'\", function () {\r",
+									"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation grantAccess ($fileID: String!, $userID: String!, $requesterID: String!) {\n    grantAccess (fileID: $fileID, userID: $userID, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758298583725627210\",\n  \"userID\": \"user1\",\n  \"requesterID\": \"admin\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "revokeAccess",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response has required fields: data and revokeAccess\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('revokeAccess').that.is.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"RevokeAccess is a boolean value\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.exist;\r",
+									"    pm.expect(responseData.data.revokeAccess).to.be.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response schema is valid\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('revokeAccess').that.is.a('boolean');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation revokeAccess ($fileID: String!, $userID: String!, $requesterID: String!) {\n    revokeAccess (fileID: $fileID, userID: $userID, requesterID: $requesterID)\n}",
+								"variables": "{\n  \"fileID\": \"file_1758298583725627210\",\n  \"userID\": \"user2\",\n  \"requesterID\": \"admin\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "createFolder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let json;\r",
+									"try {\r",
+									"  json = pm.response.json();\r",
+									"} catch (e) {\r",
+									"  json = null;\r",
+									"}\r",
+									"\r",
+									"pm.test(\"Response status is 200\", function () {\r",
+									"  pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"if (json && json.data && json.data.createFolder) {\r",
+									"  pm.test(\"createFolder returns valid data\", function () {\r",
+									"    const folder = json.data.createFolder;\r",
+									"    pm.expect(folder).to.have.property(\"id\").that.is.a(\"string\").and.not.empty;\r",
+									"    pm.expect(folder).to.have.property(\"name\").that.is.a(\"string\").and.not.empty;\r",
+									"    pm.expect(folder).to.have.property(\"ownerID\").that.is.a(\"string\").and.not.empty;\r",
+									"    pm.expect(folder).to.have.property(\"createdAt\").that.is.a(\"string\");\r",
+									"  });\r",
+									"\r",
+									"  // Save folderID for future requests (moveFileToFolder, deleteFolder)\r",
+									"  pm.environment.set(\"folderID\", json.data.createFolder.id);\r",
+									"} else {\r",
+									"  console.warn(\"Skipping assertions: createFolder did not return expected data.\");\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Generate a unique folder name with timestamp\r",
+									"const uniqueFolderName = \"postman-folder-\" + Date.now();\r",
+									"\r",
+									"// Save it to the environment so the request body can use it\r",
+									"pm.environment.set(\"folderName\", \"folder_\"+Date.now());\r",
+									"\r",
+									"// Also set other IDs if not already set\r",
+									"if (!pm.environment.get(\"ownerID\")) pm.environment.set(\"ownerID\", \"user1\");\r",
+									"if (!pm.environment.get(\"requesterID\")) pm.environment.set(\"requesterID\", \"user1\");"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation createFolder ($name: String!, $ownerID: String!, $requesterID: String!) {\n    createFolder (name: $name, ownerID: $ownerID, requesterID: $requesterID) {\n        id\n        name\n        ownerID\n        createdAt\n    }\n}",
+								"variables": "{\n  \"name\": \"{{folderName}}\",\n  \"ownerID\": \"{{ownerID}}\",\n  \"requesterID\": \"{{requesterID}}\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "_noop",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response has the required fields: data and _noop\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data');\r",
+									"    pm.expect(responseData.data).to.have.property('_noop');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"The _noop property must be of boolean type\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('_noop').that.is.a('boolean');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response conforms to the expected schema\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('_noop').that.is.a('boolean');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{userId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation _noop {\n    _noop\n}",
+								"variables": "{}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "noauth"
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "queries",
+			"item": [
+				{
+					"name": "health",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response Content-Type is application/json\", function () {\r",
+									"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response contains the 'data' object\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Health field must be a non-empty string\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.be.an('object');\r",
+									"    pm.expect(responseData.data.health).to.exist.and.to.be.a('string').and.to.have.lengthOf.at.least(1, \"Health should not be empty\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query health {\n    health\n}",
+								"variables": "{}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response contains required fields: data and version\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('version').that.is.a('string');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Version must be a non-empty string\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.be.an('object').that.has.property('version').that.is.a('string').and.is.not.empty;\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response schema is valid\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('version').that.is.a('string');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query version {\n    version\n}",
+								"variables": "{}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "files",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response has required fields: data and files\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data');\r",
+									"    pm.expect(responseData.data).to.have.property('files');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Total files count is a non-negative integer\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.exist;\r",
+									"    pm.expect(responseData.data.files).to.exist;\r",
+									"    pm.expect(responseData.data.files.total).to.exist.and.to.be.a('number').and.to.be.at.least(0, \"Total files count must be a non-negative integer\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Validate the response schema against the expected structure\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('files').that.is.an('object');\r",
+									"    pm.expect(responseData.data.files).to.have.property('total').that.is.a('number');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query files ($filter: FileFilter, $page: Page!) {\n    files (filter: $filter, page: $page) {\n        total\n    }\n}",
+								"variables": "{\n  \"filter\": {\n    \"ownerID\": \"user1\",\n    \"filename\": null,\n    \"mime\": null,\n    \"sizeMin\": null,\n    \"sizeMax\": null,\n    \"dateFrom\": null,\n    \"dateTo\": null,\n    \"tagsAny\": null,\n    \"ownedOrAccessibleBy\": null,\n    \"folderID\": null\n  },\n  \"page\": {\n    \"limit\": 10,\n    \"offset\": 0\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "storageStats",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Validate the structure of the 'data' object\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    \r",
+									"    const data = responseData.data;\r",
+									"    pm.expect(data).to.have.property('storageStats').that.is.an('object');\r",
+									"    \r",
+									"    const storageStats = data.storageStats;\r",
+									"    pm.expect(storageStats).to.have.all.keys('ownerID', 'usedBytes', 'originalBytes', 'savingsBytes', 'savingsPercent');\r",
+									"    \r",
+									"    pm.expect(storageStats.ownerID).to.be.a('string');\r",
+									"    pm.expect(storageStats.usedBytes).to.be.a('number');\r",
+									"    pm.expect(storageStats.originalBytes).to.be.a('number');\r",
+									"    pm.expect(storageStats.savingsBytes).to.be.a('number');\r",
+									"    pm.expect(storageStats.savingsPercent).to.be.a('number');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"OwnerID must be a non-empty string\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.exist;\r",
+									"    pm.expect(responseData.data.storageStats).to.exist;\r",
+									"    pm.expect(responseData.data.storageStats.ownerID).to.be.a('string').and.to.have.lengthOf.at.least(1, \"OwnerID should not be empty\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Validate that usedBytes, originalBytes, savingsBytes, and savingsPercent are non-negative integers\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    const storageStats = responseData.data.storageStats;\r",
+									"\r",
+									"    pm.expect(storageStats).to.be.an('object');\r",
+									"    pm.expect(storageStats.usedBytes).to.be.a('number').and.to.be.at.least(0);\r",
+									"    pm.expect(storageStats.originalBytes).to.be.a('number').and.to.be.at.least(0);\r",
+									"    pm.expect(storageStats.savingsBytes).to.be.a('number').and.to.be.at.least(0);\r",
+									"    pm.expect(storageStats.savingsPercent).to.be.a('number').and.to.be.at.least(0);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query storageStats ($ownerID: String!) {\n    storageStats (ownerID: $ownerID) {\n        ownerID\n        usedBytes\n        originalBytes\n        savingsBytes\n        savingsPercent\n    }\n}",
+								"variables": "{\n  \"ownerID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "adminFiles",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response has the required fields: data and adminFiles\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data');\r",
+									"    pm.expect(responseData.data).to.have.property('adminFiles');\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Total in adminFiles is a non-negative integer\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.be.an('object');\r",
+									"    pm.expect(responseData.data.adminFiles).to.be.an('object');\r",
+									"    pm.expect(responseData.data.adminFiles.total).to.be.a('number').and.to.be.at.least(0);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response schema matches the expected structure\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"\r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.property('data').that.is.an('object');\r",
+									"    pm.expect(responseData.data).to.have.property('adminFiles').that.is.an('object');\r",
+									"    pm.expect(responseData.data.adminFiles).to.have.property('total').that.is.a('number');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query adminFiles ($requesterID: String!, $filter: FileFilter, $page: Page!) {\n    adminFiles (requesterID: $requesterID, filter: $filter, page: $page) {\n        total\n    }\n}",
+								"variables": "{\n  \"requesterID\": \"admin\",\n  \"filter\": {\n    \"ownerID\": \"user1\",\n    \"ownerLike\": null,\n    \"filename\": null,\n    \"mime\": null,\n    \"sizeMin\": null,\n    \"sizeMax\": null,\n    \"tagsAny\": null,\n    \"ownedOrAccessibleBy\": null,\n    \"folderID\": null\n  },\n  \"page\": {\n    \"limit\": 10,\n    \"offset\": 0\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "folders",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Response contains required fields\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.exist.and.to.be.an('object').that.has.property('folders').that.is.an('array');\r",
+									"\r",
+									"    responseData.data.folders.forEach(folder => {\r",
+									"        pm.expect(folder).to.be.an('object')\r",
+									"            .that.includes.all.keys('id', 'name', 'ownerID', 'createdAt');\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"The id must be a non-empty string\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.exist.and.to.be.an('object');\r",
+									"    \r",
+									"    responseData.data.folders.forEach(folder => {\r",
+									"        pm.expect(folder.id).to.exist.and.to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Validate that 'createdAt' is in a valid date format\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData.data).to.exist.and.to.be.an('object');\r",
+									"    \r",
+									"    responseData.data.folders.forEach(folder => {\r",
+									"        pm.expect(folder.createdAt).to.exist;\r",
+									"        pm.expect(new Date(folder.createdAt).getTime()).to.not.be.NaN;\r",
+									"    });\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query folders ($ownerID: String!) {\n    folders (ownerID: $ownerID) {\n        id\n        name\n        ownerID\n        createdAt\n    }\n}",
+								"variables": "{\n  \"ownerID\": \"user1\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/query",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "",
+			"type": "any",
+			"description": "URL for the request."
+		}
+	]
+}

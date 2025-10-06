@@ -1,0 +1,74 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Open-Drive" [level=3] [ref=e4]
+    - navigation [ref=e5]:
+      - link "Home" [ref=e6] [cursor=pointer]:
+        - /url: /
+      - link "Folders" [ref=e7] [cursor=pointer]:
+        - /url: /folders
+      - link "Admin" [ref=e8] [cursor=pointer]:
+        - /url: /admin
+    - generic [ref=e9]:
+      - generic [ref=e10]: "User:"
+      - combobox [ref=e11]:
+        - option "user1" [selected]
+        - option "user2"
+        - option "someone_else"
+        - option "admin"
+      - button "＋" [ref=e12] [cursor=pointer]
+      - button "🗑" [ref=e13] [cursor=pointer]
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17] [cursor=pointer]:
+          - button "Choose File" [ref=e18]
+          - paragraph [ref=e19] [cursor=pointer]: Drag & drop files here, or click to choose
+        - group [ref=e20]
+      - paragraph [ref=e22]: Loading stats…
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - generic [ref=e26]: Filename
+            - textbox "Filename" [ref=e27]
+          - generic [ref=e28]:
+            - generic [ref=e29]: MIME
+            - textbox "MIME" [ref=e30]
+          - generic [ref=e31]:
+            - generic [ref=e32]: Size min (bytes)
+            - textbox "Size min (bytes)" [ref=e33]
+          - generic [ref=e34]:
+            - generic [ref=e35]: Size max (bytes)
+            - textbox "Size max (bytes)" [ref=e36]
+          - generic [ref=e37]:
+            - generic [ref=e38]: Date from
+            - textbox "Date from" [ref=e39]
+          - generic [ref=e40]:
+            - generic [ref=e41]: Date to
+            - textbox "Date to" [ref=e42]
+          - generic [ref=e43]:
+            - generic [ref=e44]: Tags (comma-separated)
+            - textbox "Tags (comma-separated)" [ref=e45]
+          - generic [ref=e46]:
+            - generic [ref=e47]: Uploader’s name (fuzzy)
+            - textbox "Uploader’s name (fuzzy)" [ref=e48]
+        - generic [ref=e49]:
+          - button "Apply" [ref=e50] [cursor=pointer]
+          - button "Clear" [ref=e51] [cursor=pointer]
+        - generic [ref=e52]: Loading…
+        - table [ref=e54]:
+          - rowgroup [ref=e55]:
+            - row "ID Filename Owner Size Downloads Created Tags Actions" [ref=e56]:
+              - cell "ID" [ref=e57]
+              - cell "Filename" [ref=e58]
+              - cell "Owner" [ref=e59]
+              - cell "Size" [ref=e60]
+              - cell "Downloads" [ref=e61]
+              - cell "Created" [ref=e62]
+              - cell "Tags" [ref=e63]
+              - cell "Actions" [ref=e64]
+          - rowgroup
+        - paragraph [ref=e65]: Showing 0 file(s) (all you own or can access).
+```

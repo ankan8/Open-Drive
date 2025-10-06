@@ -1,0 +1,136 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Open-Drive" [level=3] [ref=e4]
+    - navigation [ref=e5]:
+      - link "Home" [ref=e6] [cursor=pointer]:
+        - /url: /
+      - link "Folders" [ref=e7] [cursor=pointer]:
+        - /url: /folders
+      - link "Admin" [ref=e8] [cursor=pointer]:
+        - /url: /admin
+    - generic [ref=e9]:
+      - generic [ref=e10]: "User:"
+      - combobox [ref=e11]:
+        - option "user1"
+        - option "user2" [selected]
+        - option "someone_else"
+        - option "admin"
+      - button "＋" [ref=e12] [cursor=pointer]
+      - button "🗑" [ref=e13] [cursor=pointer]
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17] [cursor=pointer]:
+          - button "Choose File" [ref=e18]
+          - paragraph [ref=e19] [cursor=pointer]: Drag & drop files here, or click to choose
+        - group [ref=e20]
+      - generic [ref=e22]:
+        - generic [ref=e23]: Storage
+        - generic [ref=e24]: "Used (deduped): 2172307 bytes"
+        - generic [ref=e25]: "Original: 2634108 bytes"
+        - generic [ref=e26]: "Savings: 461801 bytes (1753.16%)"
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e29]:
+            - generic [ref=e30]: Filename
+            - textbox "Filename" [ref=e31]
+          - generic [ref=e32]:
+            - generic [ref=e33]: MIME
+            - textbox "MIME" [ref=e34]
+          - generic [ref=e35]:
+            - generic [ref=e36]: Size min (bytes)
+            - textbox "Size min (bytes)" [ref=e37]
+          - generic [ref=e38]:
+            - generic [ref=e39]: Size max (bytes)
+            - textbox "Size max (bytes)" [ref=e40]
+          - generic [ref=e41]:
+            - generic [ref=e42]: Date from
+            - textbox "Date from" [ref=e43]
+          - generic [ref=e44]:
+            - generic [ref=e45]: Date to
+            - textbox "Date to" [ref=e46]
+          - generic [ref=e47]:
+            - generic [ref=e48]: Tags (comma-separated)
+            - textbox "Tags (comma-separated)" [ref=e49]
+          - generic [ref=e50]:
+            - generic [ref=e51]: Uploader’s name (fuzzy)
+            - textbox "Uploader’s name (fuzzy)" [ref=e52]
+        - generic [ref=e53]:
+          - button "Apply" [ref=e54] [cursor=pointer]
+          - button "Clear" [ref=e55] [cursor=pointer]
+        - table [ref=e57]:
+          - rowgroup [ref=e58]:
+            - row "ID Filename Owner Size Downloads Created Tags Actions" [ref=e59]:
+              - cell "ID" [ref=e60]
+              - cell "Filename" [ref=e61]
+              - cell "Owner" [ref=e62]
+              - cell "Size" [ref=e63]
+              - cell "Downloads" [ref=e64]
+              - cell "Created" [ref=e65]
+              - cell "Tags" [ref=e66]
+              - cell "Actions" [ref=e67]
+          - rowgroup [ref=e68]:
+            - row "file_1758303602175435464 Ankan-Internship.docx.pdf user1 187 KB 2 9/19/2025, 11:10:02 PM — Preview Download —" [ref=e69]:
+              - cell "file_1758303602175435464" [ref=e70]
+              - cell "Ankan-Internship.docx.pdf" [ref=e71]
+              - cell "user1" [ref=e72]
+              - cell "187 KB" [ref=e73]
+              - cell "2" [ref=e74]
+              - cell "9/19/2025, 11:10:02 PM" [ref=e75]
+              - cell "—" [ref=e76]
+              - cell "Preview Download —" [ref=e77]:
+                - generic [ref=e78]:
+                  - button "Preview" [ref=e79] [cursor=pointer]
+                  - button "Download" [ref=e80] [cursor=pointer]
+                  - generic [ref=e81]: —
+            - row "file_1758201762755259252 resume (8).pdf user2 136 KB 1 9/18/2025, 6:52:42 PM old-resume Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e82]:
+              - cell "file_1758201762755259252" [ref=e83]
+              - cell "resume (8).pdf" [ref=e84]
+              - cell "user2" [ref=e85]
+              - cell "136 KB" [ref=e86]
+              - cell "1" [ref=e87]
+              - cell "9/18/2025, 6:52:42 PM" [ref=e88]
+              - cell "old-resume" [ref=e89]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e90]:
+                - generic [ref=e91]:
+                  - button "Preview" [ref=e92] [cursor=pointer]
+                  - button "Download" [ref=e93] [cursor=pointer]
+                  - button "Share" [ref=e94] [cursor=pointer]
+                  - combobox [ref=e95]:
+                    - option "(No folder)" [selected]
+                    - option "jam jam"
+                  - button "Move" [ref=e96] [cursor=pointer]
+                  - button "Grant" [ref=e97] [cursor=pointer]
+                  - button "Revoke" [ref=e98] [cursor=pointer]
+                  - generic [ref=e99]:
+                    - textbox "tags (a,b)" [ref=e100]
+                    - button "+ Tags" [ref=e101] [cursor=pointer]
+                    - button "– Tags" [ref=e102] [cursor=pointer]
+            - row "file_1758143271725523259 note.txt user2 17 B 1 9/18/2025, 2:37:51 AM — Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e103]:
+              - cell "file_1758143271725523259" [ref=e104]
+              - cell "note.txt" [ref=e105]
+              - cell "user2" [ref=e106]
+              - cell "17 B" [ref=e107]
+              - cell "1" [ref=e108]
+              - cell "9/18/2025, 2:37:51 AM" [ref=e109]
+              - cell "—" [ref=e110]
+              - cell "Preview Download Share (No folder) Move Grant Revoke + Tags – Tags" [ref=e111]:
+                - generic [ref=e112]:
+                  - button "Preview" [ref=e113] [cursor=pointer]
+                  - button "Download" [ref=e114] [cursor=pointer]
+                  - button "Share" [ref=e115] [cursor=pointer]
+                  - combobox [ref=e116]:
+                    - option "(No folder)" [selected]
+                    - option "jam jam"
+                  - button "Move" [ref=e117] [cursor=pointer]
+                  - button "Grant" [ref=e118] [cursor=pointer]
+                  - button "Revoke" [ref=e119] [cursor=pointer]
+                  - generic [ref=e120]:
+                    - textbox "tags (a,b)" [ref=e121]
+                    - button "+ Tags" [ref=e122] [cursor=pointer]
+                    - button "– Tags" [ref=e123] [cursor=pointer]
+        - paragraph [ref=e124]: Showing 3 file(s) (all you own or can access).
+```
